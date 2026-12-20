@@ -85,3 +85,17 @@ npm run build      # 배포용 빌드 → dist
 2. Environment Variables 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` 등록
 3. Supabase > Auth > URL Configuration 의 **Site URL / Redirect URLs** 에 배포 주소 추가
 4. SPA 라우팅을 위해 `vercel.json` 의 rewrites 를 사용합니다.
+
+## 스크린샷
+
+모든 화면은 실제 Supabase 데이터로 Playwright 가 촬영한 것입니다(`screenshots/ui`, 코드·다이어그램·테스트 결과는 `screenshots/code|diagrams|tests`).
+
+| 홈 | 행사 검색(한글) | 내 일정 |
+| --- | --- | --- |
+| ![홈](screenshots/ui/F0_01_home.png) | ![검색](screenshots/ui/F2_08_events_search.png) | ![내 일정](screenshots/ui/F3_14_my_plans.png) |
+
+| 로그인 실패 | 비로그인 접근 차단 | 모바일 390px |
+| --- | --- | --- |
+| ![로그인 실패](screenshots/ui/F1_04_login_fail.png) | ![차단](screenshots/ui/F1_02_protected_redirect.png) | ![모바일](screenshots/ui/R_18_mobile_events.png) |
+
+테스트 결과: Vitest 86개 통과 → ![Vitest](screenshots/tests/vitest_run.png)
