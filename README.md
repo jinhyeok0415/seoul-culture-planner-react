@@ -6,7 +6,7 @@ React 화면은 저장된 데이터를 검색·정렬·필터링해서 보여 �
 
 > 같은 주제의 JSP(Tomcat + MySQL) 버전: `seoul-culture-planner-jsp`
 
-- 배포 주소: **DEPLOY_URL_PLACEHOLDER**
+- 배포 주소: https://jinhyeok0415.github.io/seoul-culture-planner-react/
 
 ## 주요 기능
 
@@ -79,12 +79,15 @@ npm run build      # 배포용 빌드 → dist
 - 외부 API 키는 Edge Function secret 으로만 보관 — 브라우저 코드·저장소에 없음
 - `.env` 는 gitignore, 저장소에는 `.env.example` 만 포함
 
-## 배포 (Vercel)
+## 배포 (GitHub Pages + Supabase)
 
-1. Vercel 에서 이 저장소를 Import (Framework: Vite, Build: `npm run build`, Output: `dist`)
-2. Environment Variables 에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` 등록
-3. Supabase > Auth > URL Configuration 의 **Site URL / Redirect URLs** 에 배포 주소 추가
-4. SPA 라우팅을 위해 `vercel.json` 의 rewrites 를 사용합니다.
+- 화면(정적 파일)은 **GitHub Pages** 에, DB·로그인·Edge Function 은 **Supabase** 에 배포되어 있습니다.
+- `main` 에 푸시하면 `.github/workflows/deploy.yml` 이 테스트(`npm test`) → 빌드(`npm run build`) → 배포를 자동으로 실행합니다.
+- 빌드 환경변수는 저장소 Settings > Secrets and variables > Actions > **Variables** 의 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (anon 키는 브라우저에 공개되는 키이며, 데이터 보호는 RLS 가 담당).
+- **서울 API 키는 브라우저·저장소 어디에도 없습니다.** Supabase Edge Function `sync-events` 의 secret(`SEOUL_API_KEY`)에만 있고, 화면은 Edge Function 이 DB 에 저장한 결과만 읽습니다.
+- 하위 경로(`/seoul-culture-planner-react/`) 배포를 위해 `VITE_BASE` 와 라우터 `basename` 을 사용하고, 새로고침 시 화면이 깨지지 않도록 빌드 후 `index.html` 을 `404.html` 로 복사합니다.
+- Edge Function 배포: `npx supabase functions deploy sync-events`, secret: `npx supabase secrets set SEOUL_API_KEY=...`
+- Supabase > Auth > URL Configuration 의 **Site URL / Redirect URLs** 에 위 배포 주소를 추가합니다.
 
 ## 스크린샷
 
